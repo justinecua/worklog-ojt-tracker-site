@@ -67,10 +67,15 @@ This builds the site and serves it with nginx on `127.0.0.1:8090`. Put a reverse
 
 ```
 src/
-  components/      Page sections (Hero, Features, FAQ, ...)
   pages/           Home and Privacy pages
-  constants/       App links and per-page SEO metadata
-  hooks/           usePageMeta (updates the title on navigation)
+  components/      Shared UI (Navbar, Footer, Card, ...)
+    home/          Home page sections and their parts
+    privacy/       Privacy page parts
+  hooks/           Page and component logic (theme, scroll animations, demo video, ...)
+  constants/       Texts, lists, app links and per-page SEO metadata
+  utils/           Small helpers
+  assets/          Screenshots, demo videos and logo
+  index.css        Colors, dark mode and animations
   entry-server.jsx Server entry used for pre-rendering
 scripts/
   prerender.js     Writes static HTML for each route after the build

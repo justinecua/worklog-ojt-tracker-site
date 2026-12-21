@@ -1,0 +1,30 @@
+export const COMMENTS = [
+  {
+    name: "RinKaShi Naomi, Google Play review",
+    text: "Nice, it works now! The update fixed the bugs and has more good features to use. Thanks! The dev really listens to reviews, hehe. I'm giving this 5 stars now. This is the best app for OJT.",
+    size: "full",
+  },
+  {
+    name: "ほた る",
+    text: "been using this, thank you so much po for creating the app💗! big help for us, ojt students!!🫶🏻",
+    size: "lg",
+  },
+  { name: "Melo Escala", text: "VERY USEFUL!!!!!!!!!", size: "xl" },
+  { name: "Mark Yecyec", text: "BATAKAAAAAA!!!!", size: "xl" },
+  {
+    name: "Glostie Mae Rodriguez Señoron",
+    text: "been using the app! thank u so much! ✨",
+    size: "lg",
+  },
+  { name: "Gabz Gabayan", text: "lahi ragyud sir Justine Cua ui? bravooo 👏😊" },
+  { name: "Riza Cua", text: "sooo much proud🎉👏👏❤️" },
+  { name: "Hana Mim", text: "Paldo!", size: "xl" },
+  { name: "Tep Tephy", text: "just ako ni ipagamit sa CAS HA 🙂 bye" },
+  { name: "Amary Mairé", text: "wowowow congrats sir Justine!!!!" },
+  { name: "Venna Espina", text: "Biha sir uy!🙌" },
+  { name: "Joshua Ortiz", text: "Batakang" },
+  { name: "Ed Sel PB Monterola", text: "👏 🙌 Congrats daan Justine Cua 🙂" },
+  { name: "CUa AcAin Jenny", text: "So proud🙏❤️🎉" },
+  { name: "Tep Tephy", text: "the next G" },
+  { name: "Christopher Mascardo- Garcia", text: "Wow" },
+];

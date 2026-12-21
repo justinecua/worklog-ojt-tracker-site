@@ -1,5 +1,3 @@
-// Runs after `vite build`: renders each route to static HTML so search
-// engines and link previews get the full page text without running JS.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -34,7 +32,6 @@ for (const [route, { title, description }] of Object.entries(PAGES)) {
   html = setAttr(html, 'property="og:title"', "content", title);
   html = setAttr(html, 'property="og:description"', "content", description);
 
-  // "/" -> index.html, "/privacy" -> privacy.html (nginx tries $uri.html).
   const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
   fs.writeFileSync(path.join(dist, file), html);
   console.log(`prerendered ${route} -> dist/${file}`);

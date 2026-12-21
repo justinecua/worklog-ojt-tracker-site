@@ -7,8 +7,8 @@ const linkClass = "font-semibold text-muted transition hover:text-brand";
 export default function Footer() {
   return (
     <footer className="mx-auto max-w-6xl px-4 pb-10">
-      <div className="flex flex-col items-center gap-4 border-t border-brand-100 pt-8 text-center">
-        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+      <div className="flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <HashLink smooth to="/#features" className={linkClass}>
             Features
           </HashLink>
@@ -22,7 +22,7 @@ export default function Footer() {
             Contact
           </a>
         </nav>
-        <p className="text-xs tracking-[0.03em] text-muted/70">
+        <p className="text-sm text-muted">
           © {new Date().getFullYear()} {APP_NAME}. All rights reserved.
         </p>
       </div>

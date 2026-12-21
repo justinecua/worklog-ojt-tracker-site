@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Mirrors the Worklog app's themes (Worklog/src/constants/colors.js) */
 @theme {
   --color-brand: #5c55ab;
   --color-brand-dark: #4d4796;
@@ -13,17 +12,20 @@
   --color-success: #22c55e;
   --color-danger: #ef4444;
   --color-warning: #f59e0b;
-  --color-cta-from: #6a63bd;
-  --color-cta-to: #4d4796;
+  --color-line: #dfdeeb;
+  --color-hero: #4b42ad;
+  --color-soft: #eceafa;
+  --color-soft-deep: #dfdcf6;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-  --shadow-card: 0 2px 12px rgb(92 85 171 / 0.06);
 }
 
-/* Like the app, follow the device's setting unless the visitor picked a
-   theme with the toggle (stored as data-theme on <html>). */
+:root {
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-brand: #8b7cff;
@@ -34,9 +36,10 @@
     --color-muted: #a1a1aa;
     --color-canvas: #141414;
     --color-surface: #1c1c1c;
-    --color-cta-from: #4f45b8;
-    --color-cta-to: #2b2670;
-    --shadow-card: none;
+    --color-line: #323238;
+    --color-hero: #352e85;
+    --color-soft: #1a1925;
+    --color-soft-deep: #232135;
     color-scheme: dark;
   }
 }
@@ -50,9 +53,10 @@
   --color-muted: #a1a1aa;
   --color-canvas: #141414;
   --color-surface: #1c1c1c;
-  --color-cta-from: #4f45b8;
-  --color-cta-to: #2b2670;
-  --shadow-card: none;
+  --color-line: #323238;
+  --color-hero: #352e85;
+  --color-soft: #1a1925;
+  --color-soft-deep: #232135;
   color-scheme: dark;
 }
 
@@ -72,6 +76,324 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+.deal-item {
+  --from-x: 0;
+  position: relative;
+}
+
+@media (min-width: 64rem) {
+  .deal-item {
+    --from-x: var(--from);
+    top: var(--drop);
+  }
+
+  .deal {
+    padding-bottom: 5rem;
+  }
+
+  .deal-phone {
+    transform: rotate(var(--tilt));
+  }
+}
+
+@media (hover: hover) {
+  .deal-item:hover {
+    z-index: 1;
+  }
+
+  .deal-item:hover .deal-phone {
+    transform: translateY(-0.75rem) scale(1.1);
+  }
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+}
+
+.line-mask > span,
+.hop > span {
+  display: inline-block;
+}
+
+.step::before,
+.answer::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-brand);
+  content: "";
+}
+
+.step::before {
+  width: 100%;
+  height: 3px;
+  transform-origin: left;
+}
+
+.answer::before {
+  width: 4px;
+  height: 100%;
+  transform-origin: top;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  [data-reveal="shown"] {
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .deal[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .deal[data-reveal="hidden"] .deal-item {
+    opacity: 0;
+    transform: translate(var(--from-x), 5rem);
+  }
+
+  .deal[data-reveal="shown"] .deal-item {
+    transition: opacity 0.5s ease-out, transform 1.1s var(--ease-settle);
+    transition-delay: calc(0.15s + var(--order) * 70ms);
+  }
+
+  .deal-phone {
+    transition: transform 0.45s var(--ease-settle);
+  }
+
+  [data-reveal="hidden"] .ring-value {
+    stroke-dashoffset: var(--ring-length);
+  }
+
+  [data-reveal="shown"] .ring-value {
+    transition: stroke-dashoffset 1.2s ease-out 0.3s;
+  }
+
+  .reveal-title[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-title[data-reveal="hidden"] > * {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(70%);
+  }
+
+  .reveal-title[data-reveal="shown"] > * {
+    clip-path: inset(-20% 0);
+    transition: clip-path 0.8s var(--ease-settle), transform 0.8s var(--ease-settle);
+  }
+
+  [data-reveal="hidden"] .demo-pop {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  [data-reveal="shown"] .demo-pop {
+    transition: opacity 0.4s ease-out 0.35s, transform 0.5s var(--ease-spring) 0.35s;
+  }
+
+  [data-reveal="shown"] .demo-pop:nth-child(2) {
+    transition-delay: 0.47s;
+  }
+
+  [data-reveal="shown"] .demo-pop:nth-child(3) {
+    transition-delay: 0.59s;
+  }
+
+  [data-reveal="shown"] .demo-pop:nth-child(4) {
+    transition-delay: 0.71s;
+  }
+
+  [data-reveal="shown"] .demo-pop:nth-child(5) {
+    transition-delay: 0.83s;
+  }
+
+  [data-reveal="hidden"] .toggle-on {
+    background: var(--color-line);
+  }
+
+  [data-reveal="hidden"] .toggle-on > span {
+    transform: translateX(-16px);
+  }
+
+  [data-reveal="shown"] .toggle-on,
+  [data-reveal="shown"] .toggle-on > span {
+    transition: background-color 0.3s ease 1s, transform 0.3s ease 1s;
+  }
+
+  [data-reveal="hidden"] .demo-after {
+    opacity: 0.25;
+  }
+
+  [data-reveal="shown"] .demo-after {
+    transition: opacity 0.5s ease 1.1s;
+  }
+
+  .steps[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .steps[data-reveal="hidden"] .step::before {
+    transform: scaleX(0);
+  }
+
+  .steps[data-reveal="hidden"] .step > * {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .steps[data-reveal="shown"] .step::before {
+    transition: transform 0.45s linear calc(var(--order) * 0.45s);
+  }
+
+  .steps[data-reveal="shown"] .step > * {
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    transition-delay: calc(var(--order) * 0.45s + 0.15s);
+  }
+
+  .hop[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hop[data-reveal="hidden"] > span {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(8deg);
+  }
+
+  .hop[data-reveal="shown"] > span {
+    transition: opacity 0.2s ease-out, transform 0.6s var(--ease-spring);
+    transition-delay: calc(var(--order) * 55ms);
+  }
+
+  .pop {
+    transform-origin: left bottom;
+  }
+
+  .pop[data-reveal="hidden"] {
+    transform: scale(0.6);
+  }
+
+  .pop[data-reveal="shown"] {
+    transition: opacity 0.25s ease-out, transform 0.55s var(--ease-spring);
+  }
+
+  .bubble {
+    transform-origin: left bottom;
+    transition: transform 0.35s var(--ease-spring);
+  }
+
+  .pop:hover .bubble {
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+
+  .pair[data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pair[data-reveal="hidden"] > * {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+
+  .pair[data-reveal="hidden"] > .answer {
+    transform: translateX(48px);
+  }
+
+  .pair[data-reveal="hidden"] > .answer::before {
+    transform: scaleY(0);
+  }
+
+  .pair[data-reveal="shown"] > * {
+    transition: opacity 0.6s ease-out, transform 0.7s var(--ease-settle);
+  }
+
+  .pair[data-reveal="shown"] > .answer {
+    transition-delay: 0.35s;
+  }
+
+  .pair[data-reveal="shown"] > .answer::before {
+    transition: transform 0.5s ease-out 0.7s;
+  }
+
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s var(--ease-settle), content-visibility 0.35s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  .animate-line {
+    animation: line 0.9s var(--ease-settle) both;
+  }
+
+  .animate-enter {
+    animation: enter 0.6s ease-out both;
+  }
+
+  .animate-open {
+    animation: open 0.35s var(--ease-settle) both;
+  }
+
+  .animate-rise {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(64px);
+  }
+}
+
+@keyframes line {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
 }
