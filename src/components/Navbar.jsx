@@ -5,13 +5,7 @@ import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import logo from "../assets/logo.png";
 import { PLAY_STORE_URL } from "../constants/app";
-
-const links = [
-  { label: "Features", to: "/#features" },
-  { label: "How it works", to: "/#how" },
-  { label: "Demo", to: "/#video" },
-  { label: "FAQ", to: "/#faq" },
-];
+import { NAV_LINKS } from "../constants/navigation";
 
 const linkClass =
   "rounded-[10px] px-3 py-2 text-sm font-semibold text-muted transition hover:bg-brand-50 hover:text-brand";
@@ -21,9 +15,9 @@ export default function Navbar() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-canvas/80 px-4 pt-4 backdrop-blur">
-      <div className="mx-auto max-w-[70rem] rounded-[15px] border border-brand-100 bg-surface shadow-card">
-        <div className="flex items-center justify-between px-4 py-2.5 sm:px-5">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="flex items-center justify-between py-3">
           <Link to="/" onClick={close} className="flex items-center gap-2">
             <img src={logo} alt="" className="h-8 w-8 object-contain" />
             <span className="text-base font-bold tracking-[0.025em] text-ink">
@@ -31,8 +25,8 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
-            {links.map((l) => (
+          <nav className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((l) => (
               <HashLink key={l.to} smooth to={l.to} className={linkClass}>
                 {l.label}
               </HashLink>
@@ -57,7 +51,7 @@ export default function Navbar() {
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex h-9 w-9 items-center justify-center rounded-[10px] text-brand hover:bg-brand-50 md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-[10px] text-brand hover:bg-brand-50 lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -65,8 +59,8 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <nav className="flex flex-col border-t border-brand-100 p-2 md:hidden">
-            {links.map((l) => (
+          <nav className="flex flex-col border-t border-line py-2 lg:hidden">
+            {NAV_LINKS.map((l) => (
               <HashLink
                 key={l.to}
                 smooth
