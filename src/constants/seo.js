@@ -1,6 +1,3 @@
-// Per-page <title> and description. scripts/prerender.js writes these into
-// each page's HTML at build time; usePageMeta keeps them right after
-// client-side navigation.
 export const SITE_URL = "https://worklogtracker.site";
 
 export const PAGES = {

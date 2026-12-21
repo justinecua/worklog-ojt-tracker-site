@@ -10,6 +10,5 @@ const app = (
   </StrictMode>
 );
 
-// Production pages are pre-rendered (scripts/prerender.js); dev starts empty.
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
